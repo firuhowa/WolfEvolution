@@ -1,17 +1,20 @@
-# WolfEvolution
-26.3 First-ever Wolf Mod!!
+# WolfEvolution (Minecraft 26.3 Wolf Mod)
 
-・Fixed an issue where wolves would disappear upon re-entering the world. (java.lang.IllegalArgumentException: Data value id is too big with 25!)
+**WolfEvolution** is a **Minecraft 26.3 Mod** (for **Fabric only**; NeoForge is not supported) that enhances wolf AI, adds location whistling, and fixes common wolf bugs.
 
-・Improved how wolves are identified, addressing issues caused by UUID mismatches.
+## Key Features & Bug Fixes
 
-・Added a feature to force-report the location of any wolf within 30 blocks to yourself (press the 'h' key).
+* **Wolf Location Whistle (`H` Key):** Whistle to locate nearby wolves within a 30-block radius.
+* **AFK Lying Down Behavior:** Wolves lie down automatically during extended AFK periods.
+* **Subtitles for Wolf Sounds:** Added subtitles for wolf breathing and related noises.
+* **Bug Fixes:** Resolves issues including disappearing wolves upon world re-entry, UUID mismatches, and client-side sync/rendering errors.
 
-・Added subtitles for sounds produced when the wolf makes a "blowing" (huffing/puffing) noise.
+## Installation
 
-・Wolves will now lie down if the player is AFK for 1 minute (the AFK status is cleared if the wolf nudges the player).
+1. Install **Minecraft 26.3** and **Fabric Loader** (along with **Fabric API** if required).
+2. Place the `WolfEvolution` `.jar` file into your Minecraft `mods` folder.
+3. Launch the game.
 
-・Fixed a bug that prevented wolves from being processed correctly on the client side.
 ## Credits & Assets
 
-* **Whistling Sound Effect**: [Human whistling.ogg](https://commons.wikimedia.org/wiki/File:Human_whistling.ogg) by TwoWings via Wikimedia Commons (Public Domain)
+* **Whistling Sound Effect:** `Human whistling.ogg` by TwoWings via Wikimedia Commons (Public Domain)
