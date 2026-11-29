@@ -1,9 +1,20 @@
-# WolfEvolution
+# WolfEvolution (Minecraft 26.3 Wolf Mod)
 
-## Setup
+**WolfEvolution** is a **Minecraft 26.3 Mod** (for **Fabric only**; NeoForge is not supported) that enhances wolf AI, adds location whistling, and fixes common wolf bugs.
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+## Key Features & Bug Fixes
 
-## License
+* **Wolf Location Whistle (`H` Key):** Whistle to locate nearby wolves within a 30-block radius.
+* **AFK Lying Down Behavior:** Wolves lie down automatically during extended AFK periods.
+* **Subtitles for Wolf Sounds:** Added subtitles for wolf breathing and related noises.
+* **Bug Fixes:** Resolves issues including disappearing wolves upon world re-entry, UUID mismatches, and client-side sync/rendering errors.
 
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+## Installation
+
+1. Install **Minecraft 26.3** and **Fabric Loader** (along with **Fabric API** if required).
+2. Place the `WolfEvolution` `.jar` file into your Minecraft `mods` folder.
+3. Launch the game.
+
+## Credits & Assets
+
+* **Whistling Sound Effect:** `Human whistling.ogg` by TwoWings via Wikimedia Commons (Public Domain)
