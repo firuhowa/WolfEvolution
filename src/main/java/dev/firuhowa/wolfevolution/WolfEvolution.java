@@ -1,6 +1,7 @@
 package dev.firuhowa.wolfevolution;
 
 import dev.firuhowa.wolfevolution.network.WhistlePayload;
+import dev.firuhowa.wolfevolution.network.PlayerActivityPayload;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -29,18 +30,26 @@ public class WolfEvolution implements ModInitializer {
 		// 睡眠データの登録
 		WolfSleepData.initialize();
 
-		// 口笛パケットを登録
+		// 口笛・プレイヤー活動パケットを登録
 		PayloadTypeRegistry.serverboundPlay().register(
 				WhistlePayload.TYPE,
 				WhistlePayload.CODEC
+		);
+		PayloadTypeRegistry.serverboundPlay().register(
+				PlayerActivityPayload.TYPE,
+				PlayerActivityPayload.CODEC
 		);
 
 		// サーバー側で口笛を受信
 		ServerPlayNetworking.registerGlobalReceiver(
 				WhistlePayload.TYPE,
-				(payload, context) -> {
-					WolfWhistleHandler.handle(context.player());
-				}
+				(payload, context) -> WolfWhistleHandler.handle(context.player())
+		);
+
+		// クライアントからプレイヤー自身の操作通知を受信
+		ServerPlayNetworking.registerGlobalReceiver(
+				PlayerActivityPayload.TYPE,
+				(payload, context) -> PlayerAfkTracker.markActive(context.player())
 		);
 
 		// AFK・睡眠システム

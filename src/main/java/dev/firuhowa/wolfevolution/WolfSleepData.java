@@ -1,3 +1,4 @@
+
 package dev.firuhowa.wolfevolution;
 
 import com.mojang.serialization.Codec;
@@ -7,6 +8,8 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.concurrent.ThreadLocalRandom;
 
 public final class WolfSleepData {
 
@@ -26,15 +29,30 @@ public final class WolfSleepData {
                             )
             );
 
+    public static final AttachmentType<Byte> SLEEP_POSE =
+            AttachmentRegistry.create(
+                    WolfEvolution.id("wolf_sleep_pose"),
+                    builder -> builder
+                            .initializer(() -> (byte) 0)
+                            .persistent(Codec.BYTE)
+                            .syncWith(
+                                    ByteBufCodecs.BYTE,
+                                    AttachmentSyncPredicate.all()
+                            )
+            );
+
     private WolfSleepData() {
     }
 
-    // Data Attachmentを登録するためにクラスを初期化する
     public static void initialize() {
     }
 
     public static boolean isSleeping(Wolf wolf) {
         return wolf.getAttachedOrElse(SLEEP_STATE, AWAKE) != AWAKE;
+    }
+
+    public static int getSleepPose(Wolf wolf) {
+        return wolf.getAttachedOrElse(SLEEP_POSE, (byte) 1);
     }
 
     public static boolean wasNoAiBeforeSleep(Wolf wolf) {
@@ -53,7 +71,17 @@ public final class WolfSleepData {
     ) {
         if (!sleeping) {
             wolf.setAttached(SLEEP_STATE, AWAKE);
+            wolf.setAttached(SLEEP_POSE, (byte) 0);
             return;
+        }
+
+        // 睡眠を開始するときだけランダムに姿勢を決める。
+        if (!isSleeping(wolf)) {
+            byte pose = (byte) (
+                    ThreadLocalRandom.current().nextBoolean() ? 1 : 2
+            );
+
+            wolf.setAttached(SLEEP_POSE, pose);
         }
 
         wolf.setAttached(
@@ -64,9 +92,7 @@ public final class WolfSleepData {
         );
     }
 
-    // 保存後の再読み込みで睡眠状態が残っていた場合に復旧
     public static void recoverAfterReload(Wolf wolf) {
-
         if (!isSleeping(wolf)) {
             return;
         }
@@ -74,7 +100,6 @@ public final class WolfSleepData {
         boolean wasNoAi = wasNoAiBeforeSleep(wolf);
 
         wolf.setNoAi(wasNoAi);
-
         wolf.setOrderedToSit(false);
         wolf.setInSittingPose(false);
 
@@ -84,9 +109,7 @@ public final class WolfSleepData {
         setSleeping(wolf, false);
     }
 
-    // 口笛などから呼び出す復旧処理
     public static void recover(Wolf wolf) {
-
         if (!isSleeping(wolf)) {
             return;
         }

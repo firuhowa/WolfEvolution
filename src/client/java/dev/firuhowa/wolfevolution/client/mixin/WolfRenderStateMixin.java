@@ -7,10 +7,14 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(WolfRenderState.class)
-public abstract class WolfRenderStateMixin implements WolfRenderStateAccess {
+public abstract class WolfRenderStateMixin
+        implements WolfRenderStateAccess {
 
     @Unique
     private boolean wolfevolution$sleeping;
+
+    @Unique
+    private int wolfevolution$sleepPose;
 
     @Override
     public boolean wolfevolution$isSleeping() {
@@ -20,5 +24,15 @@ public abstract class WolfRenderStateMixin implements WolfRenderStateAccess {
     @Override
     public void wolfevolution$setSleeping(boolean sleeping) {
         this.wolfevolution$sleeping = sleeping;
+    }
+
+    @Override
+    public int wolfevolution$getSleepPose() {
+        return wolfevolution$sleepPose;
+    }
+
+    @Override
+    public void wolfevolution$setSleepPose(int pose) {
+        this.wolfevolution$sleepPose = pose;
     }
 }

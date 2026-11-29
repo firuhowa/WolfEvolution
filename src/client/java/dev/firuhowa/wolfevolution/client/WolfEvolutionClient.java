@@ -1,4 +1,3 @@
-
 package dev.firuhowa.wolfevolution.client;
 
 import dev.firuhowa.wolfevolution.WolfEvolution;
@@ -15,6 +14,9 @@ public class WolfEvolutionClient implements ClientModInitializer {
 
 		// 口笛キーを登録
 		WhistleKeyBindings.initialize();
+
+		// プレイヤー自身の移動・視点操作を検知
+		PlayerActivityTracker.initialize();
 
 		WolfEvolution.LOGGER.info(
 				"WolfEvolution whistle key registered."

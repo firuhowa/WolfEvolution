@@ -7,7 +7,6 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.animal.wolf.AdultWolfModel;
 import net.minecraft.client.model.animal.wolf.WolfModel;
 import net.minecraft.client.renderer.entity.state.WolfRenderState;
-
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -35,7 +34,10 @@ public abstract class WolfModelMixin {
             WolfRenderState state,
             CallbackInfo info
     ) {
-        if (!((WolfRenderStateAccess) state).wolfevolution$isSleeping()) {
+        WolfRenderStateAccess sleepState =
+                (WolfRenderStateAccess) state;
+
+        if (!sleepState.wolfevolution$isSleeping()) {
             wolfevolution$sleepAnimationTime = 0.0F;
             return;
         }
@@ -56,13 +58,12 @@ public abstract class WolfModelMixin {
 
         wolfevolution$sleepAnimationTime += 0.05F;
 
-        float rollProgress =
+        float progress =
                 (wolfevolution$sleepAnimationTime - 5.0F) / 5.0F;
 
-        rollProgress = Math.max(0.0F, Math.min(1.0F, rollProgress));
+        progress = Math.max(0.0F, Math.min(1.0F, progress));
 
-        rollProgress = rollProgress * rollProgress
-                * (3.0F - 2.0F * rollProgress);
+        progress = progress * progress * (3.0F - 2.0F * progress);
 
         float breathing = (float) Math.sin(
                 wolfevolution$sleepAnimationTime
@@ -70,52 +71,104 @@ public abstract class WolfModelMixin {
 
         float breathingAmount = breathing * 0.025F;
 
-        // 胴体
-        body.y += 1.5F + breathingAmount;
-        upperBody.y += 1.5F + breathingAmount;
+        int pose = sleepState.wolfevolution$getSleepPose();
 
-        body.zRot = -0.08F;
-        upperBody.zRot = -0.08F;
+        if (pose == 1) {
+            // =================================
+            // 姿勢A：横向きで丸くなって眠る
+            // =================================
 
-        // 前脚
-        rightFrontLeg.xRot = -0.65F * rollProgress;
-        leftFrontLeg.xRot = -0.45F * rollProgress;
+            body.y += 1.5F + breathingAmount;
+            upperBody.y += 1.5F + breathingAmount;
 
-        rightFrontLeg.zRot = 0.28F * rollProgress;
-        leftFrontLeg.zRot = -0.28F * rollProgress;
+            body.zRot = -0.08F;
+            upperBody.zRot = -0.08F;
 
-        // 後ろ脚
-        rightHindLeg.xRot = -0.35F * rollProgress;
-        leftHindLeg.xRot = -0.60F * rollProgress;
+            rightFrontLeg.xRot = -0.65F * progress;
+            leftFrontLeg.xRot = -0.45F * progress;
 
-        rightHindLeg.zRot = 0.40F * rollProgress;
-        leftHindLeg.zRot = -0.45F * rollProgress;
+            rightFrontLeg.zRot = 0.28F * progress;
+            leftFrontLeg.zRot = -0.28F * progress;
 
-        // 頭
-        head.y += 1.0F;
-        head.z -= 0.5F;
-        head.xRot = 0.30F;
+            rightHindLeg.xRot = -0.35F * progress;
+            leftHindLeg.xRot = -0.60F * progress;
 
-        realHead.xRot = 0.12F;
+            rightHindLeg.zRot = 0.40F * progress;
+            leftHindLeg.zRot = -0.45F * progress;
 
-        // しっぽ
-        tail.xRot = 0.45F;
-        tail.zRot = 0.15F * rollProgress;
+            head.y += 1.0F;
+            head.z -= 0.5F;
+            head.xRot = 0.30F;
 
-        realTail.zRot = 0.18F * rollProgress;
+            realHead.xRot = 0.12F;
 
-        float tailMovement =
-                (float) Math.sin(
-                        wolfevolution$sleepAnimationTime * 0.2F
-                ) * 0.025F;
+            tail.xRot = 0.45F;
+            tail.zRot = 0.15F * progress;
 
-        realTail.yRot += tailMovement * rollProgress;
+            realTail.zRot = 0.18F * progress;
 
-        // 呼吸
-        upperBody.y += breathingAmount;
+            float tailMovement =
+                    (float) Math.sin(
+                            wolfevolution$sleepAnimationTime * 0.2F
+                    ) * 0.025F;
 
-        // 横向き回転
-        root.zRot = (float) (Math.PI / 2.0D) * rollProgress;
-        root.y += 20.0F * rollProgress;
+            realTail.yRot += tailMovement * progress;
+
+            upperBody.y += breathingAmount;
+
+            root.zRot = (float) (Math.PI / 2.0D) * progress;
+            root.y += 20.0F * progress;
+
+        } else {
+            // =================================
+            // 姿勢B：お腹を下につけて眠る
+            // =================================
+
+            body.y += 1.5F + breathingAmount;
+            upperBody.y += 1.5F + breathingAmount;
+
+            body.zRot = 0.0F;
+            upperBody.zRot = 0.0F;
+
+            // 前脚を胸の下へ折りたたむ
+            rightFrontLeg.xRot = -1.05F * progress;
+            leftFrontLeg.xRot = -1.05F * progress;
+
+            rightFrontLeg.zRot = 0.12F * progress;
+            leftFrontLeg.zRot = -0.12F * progress;
+
+            // 後ろ脚を体の横に自然にたたむ
+            rightHindLeg.xRot = 0.35F * progress;
+            leftHindLeg.xRot = 0.35F * progress;
+
+            rightHindLeg.zRot = 0.18F * progress;
+            leftHindLeg.zRot = -0.18F * progress;
+
+            // 頭を少し下げる
+            head.y += 0.8F;
+            head.z -= 0.4F;
+            head.xRot = 0.20F;
+
+            realHead.xRot = 0.10F;
+
+            // しっぽを自然に後ろへ伸ばす
+            tail.xRot = 0.25F;
+            tail.zRot = 0.0F;
+
+            realTail.xRot = 0.15F;
+            realTail.zRot = 0.0F;
+
+            float tailMovement =
+                    (float) Math.sin(
+                            wolfevolution$sleepAnimationTime * 0.2F
+                    ) * 0.015F;
+
+            realTail.yRot += tailMovement * progress;
+
+            upperBody.y += breathingAmount;
+
+            // うつ伏せなので胴体は横に倒さない
+            root.zRot = 0.0F;
+        }
     }
 }

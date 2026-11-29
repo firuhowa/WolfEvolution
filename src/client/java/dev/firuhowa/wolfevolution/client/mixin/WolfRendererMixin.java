@@ -1,3 +1,4 @@
+
 package dev.firuhowa.wolfevolution.client.mixin;
 
 import dev.firuhowa.wolfevolution.WolfSleepData;
@@ -23,11 +24,15 @@ public abstract class WolfRendererMixin {
             float partialTick,
             CallbackInfo info
     ) {
-
         boolean sleeping = WolfSleepData.isSleeping(wolf);
 
-        ((WolfRenderStateAccess) state).wolfevolution$setSleeping(
-                sleeping
+        WolfRenderStateAccess renderState =
+                (WolfRenderStateAccess) state;
+
+        renderState.wolfevolution$setSleeping(sleeping);
+
+        renderState.wolfevolution$setSleepPose(
+                sleeping ? WolfSleepData.getSleepPose(wolf) : 0
         );
 
         if (sleeping) {
