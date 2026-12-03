@@ -2,5 +2,6 @@
 {
   "key.category.wolfevolution.whistle": "WolfEvolution",
   "key.wolfevolution.whistle": "狼を呼ぶ口笛",
-  "subtitles.wolfevolution.whistle": "口笛を吹く"
+  "subtitles.wolfevolution.whistle": "口笛を吹く",
+  "item.wolfevolution.wolf_call": "Wolfcall"
 }
