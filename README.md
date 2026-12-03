@@ -11,10 +11,11 @@
 
 ## Installation
 
-1. Install **Minecraft 26.3** and **Fabric Loader** (along with **Fabric API** if required).
+1. Install **Minecraft 26.x** and **Fabric Loader** (along with **Fabric API** if required).
 2. Place the `WolfEvolution` `.jar` file into your Minecraft `mods` folder.
 3. Launch the game.
 
 ## Credits & Assets
 
 * **Whistling Sound Effect:** `Human whistling.ogg` by TwoWings via Wikimedia Commons (Public Domain)
+* (Thanks to TwoWings.)
