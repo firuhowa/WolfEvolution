@@ -19,3 +19,10 @@
 
 * **Whistling Sound Effect:** `Human whistling.ogg` by TwoWings via Wikimedia Commons (Public Domain)
 * (Thanks to TwoWings.)
+## Frequently Asked Questions During the Development and Testing Phase
+## Frequently Asked Questions During the Development/Testing Phase
+Q.**Is this free?**
+Yes, it is free. If you are asked to pay, it is a scam.
+Q.** Is this safe?**
+Yes, it is safe. If you have any doubts, please check the .jar file using VirusTotal before placing it in your mods folder.
+
